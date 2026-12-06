@@ -3,6 +3,9 @@
 [![][appveyor img]][appveyor]
 [![][teamcity img]][teamcity]
 
+
+Checkstyle is a development tool to help programmers write Java code that adheres to a coding standard. By default it supports the Google Java Style Guide and Sun Code Conventions, but is highly configurable. It can be invoked with an ANT task and a command line program.
+
 This repository is a support repository some tools that are used in checkstyle
 development and other contributions that are valuable but should not be in
 [main checkstyle repo](https://github.com/checkstyle/checkstyle)
