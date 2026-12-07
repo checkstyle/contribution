@@ -96,7 +96,8 @@ public final class CliArgsValidator {
         if (options.getBaseReportPath() == null) {
             if (options.getBaseConfigPath() != null) {
                 throw new IllegalArgumentException("Base checkstyle configuration xml path is "
-                        + "missing while base configuration path is present.");
+                        + "missing while base configuration path is present: "
+                        + options.getBaseConfigPath());
             }
         }
         else {
@@ -106,17 +107,20 @@ public final class CliArgsValidator {
             }
             if (options.getPatchReportPath().equals(options.getBaseReportPath())) {
                 throw new IllegalArgumentException(
-                        "Both Base and Patch XML report files have the same path.");
+                        "Both Base and Patch XML report files have the same path: "
+                                + options.getPatchReportPath());
             }
             if (options.getBaseConfigPath() != null && options.getPatchConfigPath() == null) {
                 throw new IllegalArgumentException(
                         "Patch checkstyle configuration xml path is missing while base "
-                                + "configuration path is present");
+                                + "configuration path is present: "
+                                + options.getBaseConfigPath());
             }
             if (options.getPatchConfigPath() != null && options.getBaseConfigPath() == null) {
                 throw new IllegalArgumentException(
                         "Base checkstyle configuration xml path is missing while patch "
-                                + "configuration path is present");
+                                + "configuration path is present: "
+                                + options.getPatchConfigPath());
             }
             if (options.getBaseConfigPath() != null
                     && !Files.isRegularFile(options.getBaseConfigPath())) {
@@ -139,7 +143,8 @@ public final class CliArgsValidator {
         if (options.getBaseConfigPath() != null || options.getPatchConfigPath() != null) {
             throw new IllegalArgumentException(
                     "Checkstyle configuration xml paths do not need to be present for "
-                            + "text mode.");
+                            + "text mode: base config path is " + options.getBaseConfigPath()
+                            + ", patch config path is " + options.getPatchConfigPath() + ".");
         }
         if (!Files.isDirectory(options.getPatchReportPath())) {
             throw new IllegalArgumentException("Patch Report directory doesn't exist: "
