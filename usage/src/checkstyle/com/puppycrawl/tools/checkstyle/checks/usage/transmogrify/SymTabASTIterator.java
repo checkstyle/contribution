@@ -68,7 +68,7 @@ public class SymTabASTIterator implements Iterator {
    */
   public Object next() {
     if (!hasNext()) {
-      throw new NoSuchElementException();
+      throw new NoSuchElementException("_current is " + _current);
     }
 
     Object result = _current;

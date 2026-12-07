@@ -69,8 +69,8 @@ public class CliArgsValidatorTest extends AbstractTest {
                     VALID_BASE_REPORT_EMPTY);
         }
         catch (IllegalArgumentException exc) {
-            Assert.assertEquals("Both Base and Patch XML report files have the same path.",
-                    exc.getMessage());
+            Assert.assertEquals("Both Base and Patch XML report files have the same path: "
+                    + VALID_BASE_REPORT_EMPTY, exc.getMessage());
         }
     }
 
@@ -105,7 +105,7 @@ public class CliArgsValidatorTest extends AbstractTest {
         catch (IllegalArgumentException exc) {
             Assert.assertEquals(
                     "Patch checkstyle configuration xml path is missing while base configuration"
-                            + " path is present", exc.getMessage());
+                            + " path is present: test", exc.getMessage());
         }
     }
 
@@ -118,7 +118,7 @@ public class CliArgsValidatorTest extends AbstractTest {
         catch (IllegalArgumentException exc) {
             Assert.assertEquals(
                     "Base checkstyle configuration xml path is missing while patch configuration"
-                            + " path is present", exc.getMessage());
+                            + " path is present: " + VALID_BASE_CONFIG, exc.getMessage());
         }
     }
 
@@ -157,7 +157,7 @@ public class CliArgsValidatorTest extends AbstractTest {
         catch (IllegalArgumentException exc) {
             Assert.assertEquals(
                     "Base checkstyle configuration xml path is missing while base configuration "
-                            + "path is present.",
+                            + "path is present: " + VALID_BASE_CONFIG,
                     exc.getMessage());
         }
     }
@@ -170,7 +170,8 @@ public class CliArgsValidatorTest extends AbstractTest {
         }
         catch (IllegalArgumentException exc) {
             Assert.assertEquals("Checkstyle configuration xml paths do not need to be present for "
-                    + "text mode.", exc.getMessage());
+                    + "text mode: base config path is test, patch config path is null.",
+                    exc.getMessage());
         }
     }
 
@@ -182,7 +183,8 @@ public class CliArgsValidatorTest extends AbstractTest {
         }
         catch (IllegalArgumentException exc) {
             Assert.assertEquals("Checkstyle configuration xml paths do not need to be present for "
-                    + "text mode.", exc.getMessage());
+                    + "text mode: base config path is null, patch config path is test.",
+                    exc.getMessage());
         }
     }
 

@@ -53,7 +53,7 @@ public abstract class NodeIterator
     public Object next()
     {
         if (mNode == null) {
-            throw new NoSuchElementException();
+            throw new NoSuchElementException("mNode is " + mNode);
         }
         final DetailAST ret = mNode;
         mNode = getNextNode(mNode);
