@@ -14,7 +14,10 @@ import groovy.cli.picocli.CliBuilder
 
 def cliOptions = getCliOptions(args)
 if (cliOptions != null) {
-    if (areValidCliOptions(cliOptions)) {
+    if (cliOptions.printArgs) {
+        printArgsAndSystemInfo(args)
+    }
+    else if (areValidCliOptions(cliOptions)) {
         def cfg = new ToolConfig(cliOptions)
         def configFilesList = [cfg.config, cfg.baseConfig, cfg.patchConfig, cfg.listOfProjects]
         copyConfigFilesAndUpdatePaths(configFilesList)
@@ -82,8 +85,17 @@ def getCliOptions(args) {
             + ' \'diff\' or \'single\'. (optional, default is \'diff\')')
         xm(longOpt: 'extraMvnRegressionOptions', args: 1, required: false, 'Extra arguments to pass to Maven' \
             + 'for Checkstyle Regression run (optional, ex: -Dmaven.prop=true)')
+        pa(longOpt: 'printArgs', required: false, 'Print all command line arguments and system info' \
+            + ' and exit without running the tool (optional)')
     }
     return cli.parse(args)
+}
+
+def printArgsAndSystemInfo(commandLineArgs) {
+    println "Arguments: ${commandLineArgs.join(' ')}"
+    println "Groovy version: ${GroovySystem.version}"
+    println "Java version: ${System.getProperty('java.version')}"
+    println "Operating system: ${System.getProperty('os.name')} ${System.getProperty('os.version')}"
 }
 
 def areValidCliOptions(cliOptions) {
