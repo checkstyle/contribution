@@ -58,13 +58,14 @@ if (cliOptions != null) {
 
 def getCliOptions(args) {
     def cliOptionsDescLineLength = 120
+    def printArgs = args.any { it == '--printArgs' || it == '-pa' }
     def cli = new CliBuilder(usage: 'groovy diff.groovy [options]', header: 'options:', width: cliOptionsDescLineLength)
     cli.with {
-        r(longOpt: 'localGitRepo', args: 1, required: true, argName: 'path',
+        r(longOpt: 'localGitRepo', args: 1, required: !printArgs, argName: 'path',
             'Path to local git repository (required)')
         b(longOpt: 'baseBranch', args: 1, required: false, argName: 'branch_name',
             'Base branch name. Default is master (optional, default is master)')
-        p(longOpt: 'patchBranch', args: 1, required: true, argName: 'branch_name',
+        p(longOpt: 'patchBranch', args: 1, required: !printArgs, argName: 'branch_name',
             'Name of the patch branch in local git repository (required)')
         bc(longOpt: 'baseConfig', args: 1, required: false, argName: 'path', 'Path to the base ' \
             + 'checkstyle config file (optional, if absent then the tool will use only ' \
@@ -77,7 +78,7 @@ def getCliOptions(args) {
         g(longOpt: 'allowExcludes', required: false, 'Whether to allow excludes specified in the list of ' \
             + 'projects (optional, default is false)')
         h(longOpt: 'useShallowClone', 'Enable shallow cloning')
-        l(longOpt: 'listOfProjects', args: 1, required: true, argName: 'path',
+        l(longOpt: 'listOfProjects', args: 1, required: !printArgs, argName: 'path',
             'Path to file which contains projects to test on (required)')
         s(longOpt: 'shortFilePaths', required: false, 'Whether to save report file paths' \
             + ' as a shorter version to prevent long paths. (optional, default is false)')
