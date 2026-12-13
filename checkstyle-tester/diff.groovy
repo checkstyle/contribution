@@ -321,10 +321,7 @@ def generateCheckstyleReport(cfg) {
                 }
                 runMavenExecution(srcDir, excludes, checkstyleConfig,
                     checkstyleVersion, extraMvnRegressionOptions)
-                def repoPath = repoUrl
-                if (repoType != 'local') {
-                    repoPath = new File(getOsSpecificPath("$reposDir", "$repoName")).absolutePath
-                }
+                def repoPath = getRepoPath(repoName, repoType, repoUrl, reposDir)
                 postProcessCheckstyleReport(targetDir, repoName, repoPath)
                 deleteDir(getOsSpecificPath("$srcDir", "$repoName"))
                 moveDir(targetDir, getOsSpecificPath("$reportsDir", "$repoName"))
@@ -473,6 +470,12 @@ def generateDiffReport(cfg) {
     executeCmd("mvn -e --no-transfer-progress --batch-mode clean package -DskipTests", diffToolDir)
     def diffToolJarPath = getPathToDiffToolJar(diffToolDir)
 
+    def reposDir = 'repositories'
+    def refFilesPaths = [:]
+    if (cfg.listOfProjects) {
+        refFilesPaths = getRefFilesPaths(cfg.listOfProjects, reposDir)
+    }
+
     println 'Starting diff report generation ...'
     Paths.get(cfg.patchReportsDir).toFile().eachFile {
         fileObj ->
@@ -488,6 +491,10 @@ def generateDiffReport(cfg) {
                         def baseReport = "$cfg.masterReportsDir/$projectName/checkstyle-result.xml"
                         diffCmd += " --baseReport $baseReport --baseConfig $cfg.baseConfig"
                     }
+                    def refFilesDir = refFilesPaths[projectName]
+                    if (refFilesDir && new File(refFilesDir).isDirectory()) {
+                        diffCmd += " --refFiles $refFilesDir"
+                    }
                     if (cfg.shortFilePaths) {
                         diffCmd += ' --shortFilePaths'
                     }
@@ -499,6 +506,30 @@ def generateDiffReport(cfg) {
             }
     }
     println 'Diff report generation finished ...'
+}
+
+def getRefFilesPaths(listOfProjectsPath, reposDir) {
+    def refFilesPaths = [:]
+    def listOfProjectsFile = new File(listOfProjectsPath)
+    listOfProjectsFile.readLines().each {
+        project ->
+            if (!project.startsWith('#') && !project.isEmpty()) {
+                def params = project.split('\\|', -1)
+                def repoName = params[0]
+                def repoType = params[1]
+                def repoUrl = params[2]
+                refFilesPaths[repoName] = getRepoPath(repoName, repoType, repoUrl, reposDir)
+            }
+    }
+    return refFilesPaths
+}
+
+def getRepoPath(repoName, repoType, repoUrl, reposDir) {
+    def repoPath = repoUrl
+    if (repoType != 'local') {
+        repoPath = new File(getOsSpecificPath(reposDir, repoName)).absolutePath
+    }
+    return repoPath
 }
 
 def getPathToDiffToolJar(diffToolDir) {
@@ -962,6 +993,7 @@ class ToolConfig {
             baseConfig: baseConfig,
             patchConfig: patchConfig,
             shortFilePaths: shortFilePaths,
+            listOfProjects: listOfProjects,
             mode: mode,
             allowExcludes: allowExcludes,
             useShallowClone: useShallowClone,
