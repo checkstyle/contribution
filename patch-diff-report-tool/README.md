@@ -35,7 +35,8 @@ You have 2 different checkstyle repos, original (base) and forked (patch), for e
 `--baseReport` - path to the base checkstyle-result.xml (optional argument,
    if absent then only configuration and violations for patch will be in the report); \
 `--patchReport` - path to the patch checkstyle-result.xml (required argument); \
-`--refFiles` - path to the source files under check (optional argument); \
+`--refFiles` - path to the source files under check; relativizes report headings and XREF file \
+paths, and strips a leading `src/main/java/` prefix from headings (optional argument); \
 `--output` - path to store the resulting diff report (optional argument,
    default: ~/XMLDiffGen_report_yyyy.mm.dd_hh_mm_ss) \
 `--baseConfig` - path to the base checkstyle configuration xml file (optional argument); \
