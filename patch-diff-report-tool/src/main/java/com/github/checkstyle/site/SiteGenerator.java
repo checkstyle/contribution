@@ -55,7 +55,8 @@ public final class SiteGenerator {
     /**
      * Pattern for a common file name beginning.
      */
-    private static final Pattern COMMON_FILENAME_BEGINNING = Pattern.compile("src/main/java/.*");
+    private static final Pattern COMMON_FILENAME_BEGINNING =
+            Pattern.compile("src[/\\\\]main[/\\\\]java[/\\\\].*");
 
     /**
      * Common filename beginning length.
