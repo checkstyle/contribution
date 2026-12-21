@@ -3,7 +3,6 @@
 [![][appveyor img]][appveyor]
 [![CircleCI][circleci-img]][circleci]
 
-
 This repository is a support repository some tools that are used in checkstyle
 development and other contributions that are valuable but should not be in
 [main checkstyle repo](https://github.com/checkstyle/checkstyle)
@@ -21,4 +20,3 @@ directory.
 
 [license]:LICENSE
 [license img]:https://img.shields.io/badge/license-GNU%20LGPL%20v2.1-blue.svg
-
