@@ -27,6 +27,7 @@ import java.io.IOException;
 import java.io.PrintStream;
 import java.lang.reflect.Constructor;
 import java.lang.reflect.Modifier;
+import java.nio.file.Paths;
 
 import org.junit.After;
 import org.junit.Assert;
@@ -64,7 +65,7 @@ public abstract class AbstractTest {
     }
 
     protected static String getPath(String path) {
-        return "src/test/resources/" + path;
+        return Paths.get("src", "test", "resources", path).toString();
     }
 
     /**
