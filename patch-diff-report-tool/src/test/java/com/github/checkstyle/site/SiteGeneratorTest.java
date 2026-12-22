@@ -47,30 +47,46 @@ public class SiteGeneratorTest extends AbstractTest {
                 .resolve("com").resolve("example").resolve("TestSample.java");
         Files.createDirectories(mainFile.getParent());
         Files.createDirectories(testFile.getParent());
-        Files.writeString(mainFile, "package com.example;\npublic class Sample {}\n",
+        Files.writeString(mainFile,
+                """
+                package com.example;
+                public class Sample {}
+                """,
                 StandardCharsets.UTF_8);
-        Files.writeString(testFile, "package com.example;\npublic class TestSample {}\n",
+        Files.writeString(testFile,
+                """
+                package com.example;
+                public class TestSample {}
+                """,
                 StandardCharsets.UTF_8);
 
         final File configFile = folder.newFile("patch-config.xml");
         Files.writeString(configFile.toPath(),
-                "<?xml version=\"1.0\"?>\n"
-                        + "<!DOCTYPE module PUBLIC "
-                        + "\"-//Checkstyle//DTD Checkstyle Configuration 1.3//EN\" "
-                        + "\"https://checkstyle.org/dtds/configuration_1_3.dtd\">\n"
-                        + "<module name=\"Checker\"><module name=\"TreeWalker\">"
-                        + "<module name=\"FallThrough\"/></module></module>\n",
+                """
+                <?xml version="1.0"?>
+                <!DOCTYPE module PUBLIC "-//Checkstyle//DTD Checkstyle Configuration 1.3//EN"
+                    "https://checkstyle.org/dtds/configuration_1_3.dtd">
+                <module name="Checker">
+                  <module name="TreeWalker">
+                    <module name="FallThrough"/>
+                  </module>
+                </module>
+                """,
                 StandardCharsets.UTF_8);
 
         final File reportFile = folder.newFile("patch-report.xml");
         Files.writeString(reportFile.toPath(),
-                "<?xml version=\"1.0\" encoding=\"UTF-8\"?>\n<checkstyle version=\"10.0\">\n"
-                        + "<file name=\"" + mainFile + "\">\n"
-                        + "<error line=\"2\" severity=\"warning\" message=\"msg1\" "
-                        + "source=\"FallThrough\"/>\n</file>\n"
-                        + "<file name=\"" + testFile + "\">\n"
-                        + "<error line=\"2\" severity=\"warning\" message=\"msg2\" "
-                        + "source=\"FallThrough\"/>\n</file>\n</checkstyle>\n",
+                """
+                <?xml version="1.0" encoding="UTF-8"?>
+                <checkstyle version="10.0">
+                <file name="%s">
+                <error line="2" severity="warning" message="msg1" source="FallThrough"/>
+                </file>
+                <file name="%s">
+                <error line="2" severity="warning" message="msg2" source="FallThrough"/>
+                </file>
+                </checkstyle>
+                """.formatted(mainFile, testFile),
                 StandardCharsets.UTF_8);
 
         final File outputDir = folder.newFolder("out");
