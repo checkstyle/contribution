@@ -20,6 +20,9 @@
     <!-- Until https://github.com/checkstyle/checkstyle/issues/3496 and when we have time to fix this in sevntu-->
     <suppress checks="ReturnCount" files=".*CheckstyleRecord\.java|DiffReport\.java|MergedConfigurationModule\.java"/>
 
+    <!-- help message split for line length, a text block does not help -->
+    <suppress id="textBlockForStringLiteralConcatenation" files="[\\/]Main\.java"/>
+
     <!-- temporal suppression until we have time to fix it -->
     <suppress checks="MissingCtor" files=".*"/>
 </suppressions>

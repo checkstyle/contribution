@@ -92,22 +92,24 @@ public class CommitMessageTest {
     @Test
     public void testDependencyIsIgnored() {
         final CommitMessage message = new CommitMessage(
-            "dependency: bump spotbugs-maven-plugin from 4.2.3 to 4.3.0\n"
-                + "\n"
-                + "Bumps [spotbugs-maven-plugin](https://github.com/spotbugs/spotbugs-maven-plugin)"
-                + " from 4.2.3 to 4.3.0.\n"
-                + "- [Release notes](https://github.com/spotbugs/spotbugs-maven-plugin/releases)\n"
-                + "- [Commits](https://github.com/spotbugs/spotbugs-maven-plugin/compare/"
-                + "spotbugs-maven-plugin-4.2.3...spotbugs-maven-plugin-4.3.0)\n"
-                + "\n"
-                + "---\n"
-                + "updated-dependencies:\n"
-                + "- dependency-name: com.github.spotbugs:spotbugs-maven-plugin\n"
-                + "  dependency-type: direct:production\n"
-                + "  update-type: version-update:semver-minor\n"
-                + "...\n"
-                + "\n"
-                + "Signed-off-by: dependabot[bot] <support@github.com>");
+                """
+                dependency: bump spotbugs-maven-plugin from 4.2.3 to 4.3.0
+
+                Bumps [spotbugs-maven-plugin](https://github.com/spotbugs/spotbugs-maven-plugin)\
+                 from 4.2.3 to 4.3.0.
+                - [Release notes](https://github.com/spotbugs/spotbugs-maven-plugin/releases)
+                - [Commits](https://github.com/spotbugs/spotbugs-maven-plugin/compare/\
+                spotbugs-maven-plugin-4.2.3...spotbugs-maven-plugin-4.3.0)
+
+                ---
+                updated-dependencies:
+                - dependency-name: com.github.spotbugs:spotbugs-maven-plugin
+                  dependency-type: direct:production
+                  update-type: version-update:semver-minor
+                ...
+
+                Signed-off-by: dependabot[bot] <support@github.com>\
+                """);
         Assert.assertTrue("Message should match ignore pattern", message.isIgnored());
     }
 
@@ -135,16 +137,18 @@ public class CommitMessageTest {
     @Test
     public void testMarkersNotInBeginningOfMessage() {
         final CommitMessage message = new CommitMessage(
-            "Regular message.\n"
-                + "[maven-release-plugin]|\n"
-                + "update to 1.23-SNAPSHOT|\n"
-                + "doc: release notes\n"
-                + "config:\n"
-                + "dependency:\n"
-                + "infra:\n"
-                + "minor:\n"
-                + "supplemental:\n"
-                + "\n");
+                """
+                Regular message.
+                [maven-release-plugin]|
+                update to 1.23-SNAPSHOT|
+                doc: release notes
+                config:
+                dependency:
+                infra:
+                minor:
+                supplemental:
+
+                """);
         Assert.assertFalse("Message should not match ignore pattern", message.isIgnored());
     }
 
