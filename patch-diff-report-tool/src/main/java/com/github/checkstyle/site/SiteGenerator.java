@@ -204,6 +204,7 @@ public final class SiteGenerator {
         final Context context = new Context();
         context.setVariable("filename", filename);
         context.setVariable("records", records);
+        context.setVariable("messageHtmls", InlineMessageDiff.formatMessages(records));
         context.setVariable("anchor", anchorCounter);
         tplEngine.process("content", context, writer);
     }

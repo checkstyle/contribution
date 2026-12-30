@@ -20,6 +20,7 @@
     <subpackage name="site">
         <allow pkg="com.github.checkstyle.PreparationUtils" />
         <allow pkg="org.apache.maven.jxr" />
+        <allow pkg="org.eclipse.jgit.diff" />
         <allow pkg="org.thymeleaf" />
     </subpackage>
     <subpackage name="parser">
