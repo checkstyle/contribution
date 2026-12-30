@@ -78,6 +78,8 @@ def getCliOptions(args) {
         g(longOpt: 'allowExcludes', required: false, 'Whether to allow excludes specified in the list of ' \
             + 'projects (optional, default is false)')
         h(longOpt: 'useShallowClone', 'Enable shallow cloning')
+        rd(longOpt: 'reposDir', args: 1, required: false, argName: 'path',
+            'Path to directory where repositories are cloned (optional, default is \'repositories\')')
         l(longOpt: 'listOfProjects', args: 1, required: !printArgs, argName: 'path',
             'Path to file which contains projects to test on (required)')
         s(longOpt: 'shortFilePaths', required: false, 'Whether to save report file paths' \
@@ -269,7 +271,7 @@ def generateCheckstyleReport(cfg) {
 
     def targetDir = 'target'
     def srcDir = getOsSpecificPath("src", "main", "java")
-    def reposDir = 'repositories'
+    def reposDir = cfg.reposDir
     def reportsDir = 'reports'
     makeWorkDirsIfNotExist(srcDir, reposDir, reportsDir)
 
@@ -470,7 +472,7 @@ def generateDiffReport(cfg) {
     executeCmd("mvn -e --no-transfer-progress --batch-mode clean package -DskipTests", diffToolDir)
     def diffToolJarPath = getPathToDiffToolJar(diffToolDir)
 
-    def reposDir = 'repositories'
+    def reposDir = cfg.reposDir
     def refFilesPaths = [:]
     if (cfg.listOfProjects) {
         refFilesPaths = getRefFilesPaths(cfg.listOfProjects, reposDir)
@@ -640,16 +642,19 @@ def getFilenameWithoutExtension(filename) {
 
 def makeWorkDirsIfNotExist(srcDirPath, repoDirPath, reportsDirPath) {
     def srcDir = new File(srcDirPath)
-    if (!srcDir.exists()) {
-        srcDir.mkdirs()
+    if (!srcDir.exists() && !srcDir.mkdirs()) {
+        throw new IOException("Error: cannot create source directory '$srcDirPath'!")
     }
     def repoDir = new File(repoDirPath)
-    if (!repoDir.exists()) {
-        repoDir.mkdir()
+    if (!repoDir.exists() && !repoDir.mkdirs()) {
+        throw new IOException("Error: cannot create repository directory '$repoDirPath'!")
+    }
+    if (!repoDir.isDirectory()) {
+        throw new IOException("Error: repository path '$repoDirPath' is not a directory!")
     }
     def reportsDir = new File(reportsDirPath)
-    if (!reportsDir.exists()) {
-        reportsDir.mkdir()
+    if (!reportsDir.exists() && !reportsDir.mkdirs()) {
+        throw new IOException("Error: cannot create reports directory '$reportsDirPath'!")
     }
 }
 
@@ -887,6 +892,7 @@ class ToolConfig {
     def localGitRepo
     def shortFilePaths
     def listOfProjects
+    def reposDir
     def mode
 
     def baseBranch
@@ -917,6 +923,10 @@ class ToolConfig {
 
         shortFilePaths = cliOptions.shortFilePaths
         listOfProjects = cliOptions.listOfProjects
+        reposDir = cliOptions.reposDir
+        if (!reposDir) {
+            reposDir = 'repositories'
+        }
         extraMvnRegressionOptions = cliOptions.extraMvnRegressionOptions
 
         checkstyleVersion = cliOptions.checkstyleVersion
@@ -967,6 +977,7 @@ class ToolConfig {
             branch: baseBranch,
             checkstyleCfg: baseConfig,
             listOfProjects: listOfProjects,
+            reposDir: reposDir,
             destDir: tmpMasterReportsDir,
             extraMvnRegressionOptions: extraMvnRegressionOptions,
             allowExcludes:allowExcludes,
@@ -980,6 +991,7 @@ class ToolConfig {
             branch: patchBranch,
             checkstyleCfg: patchConfig,
             listOfProjects: listOfProjects,
+            reposDir: reposDir,
             destDir: tmpPatchReportsDir,
             extraMvnRegressionOptions: extraMvnRegressionOptions,
             allowExcludes: allowExcludes,
@@ -996,6 +1008,7 @@ class ToolConfig {
             patchConfig: patchConfig,
             shortFilePaths: shortFilePaths,
             listOfProjects: listOfProjects,
+            reposDir: reposDir,
             mode: mode,
             allowExcludes: allowExcludes,
             useShallowClone: useShallowClone,

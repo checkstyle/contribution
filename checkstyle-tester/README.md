@@ -81,13 +81,19 @@ that previously cloned shallowly there will be error to checkout to new tag/bran
 (Example: `fatal: Could not parse object 'c2ac5b90a467aedb04b52ae50a99e83207d847b3'.`), to resovle
 problem you need to remove impacted project folder(s) from repositories directory.
 
+**reposDir** (rd) - path to the directory where external repositories are cloned
+(optional, default is `repositories`). Useful on Windows to avoid `Filename too long`
+errors from deep paths, or on Linux/macOS to keep cloned repositories outside the
+`contribution` git working tree, for example:
+`groovy diff.groovy ... --reposDir /tmp/cs-repos`.
+
 ## Outputs
 
 When the script finishes its work the following directory structure will be created
 in the root of checkstyle-tester directory:
 
-*/repositories* - directory with downloaded projects sources which are specified
-in projects-to-test-on.properties;
+*/repositories* - default directory with downloaded projects sources which are specified
+in projects-to-test-on.properties (can be overridden with `--reposDir`);
 
 */reports/diff* - directory with diff reports;
 
