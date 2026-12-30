@@ -399,14 +399,14 @@ def cloneRepository(repoName, repoType, repoUrl, commitId, srcDir) {
 
 def getCloneCmd(repoType, repoUrl, srcDestinationDir) {
     if ('git'.equals(repoType)) {
-        return "git clone $repoUrl $srcDestinationDir"
+        return ['git', 'clone', repoUrl, srcDestinationDir]
     }
     throw new IllegalArgumentException("Error! Unknown $repoType repository.")
 }
 
 def getCloneShallowCmd(repoType, repoUrl, srcDestinationDir, commitId) {
     if ('git'.equals(repoType)) {
-        return "git clone --depth 1 --branch $commitId $repoUrl $srcDestinationDir"
+        return ['git', 'clone', '--depth', '1', '--branch', commitId, repoUrl, srcDestinationDir]
     }
     throw new IllegalArgumentException("Error! Unknown repository type: $repoType")
 }
@@ -485,18 +485,20 @@ def generateDiffReport(cfg) {
                 if (patchReportDir.exists()) {
                     def patchReport = "$cfg.patchReportsDir/$projectName/checkstyle-result.xml"
                     def outputDir = "$cfg.reportsDir/diff/$projectName"
-                    def diffCmd = """java -jar $diffToolJarPath --patchReport $patchReport
-                        --output $outputDir --patchConfig $cfg.patchConfig"""
+                    def diffCmd = ['java', '-jar', diffToolJarPath,
+                        '--patchReport', patchReport,
+                        '--output', outputDir,
+                        '--patchConfig', cfg.patchConfig]
                     if ('diff'.equals(cfg.mode)) {
                         def baseReport = "$cfg.masterReportsDir/$projectName/checkstyle-result.xml"
-                        diffCmd += " --baseReport $baseReport --baseConfig $cfg.baseConfig"
+                        diffCmd.addAll(['--baseReport', baseReport, '--baseConfig', cfg.baseConfig])
                     }
                     def refFilesDir = refFilesPaths[projectName]
                     if (refFilesDir && new File(refFilesDir).isDirectory()) {
-                        diffCmd += " --refFiles $refFilesDir"
+                        diffCmd.addAll(['--refFiles', refFilesDir])
                     }
                     if (cfg.shortFilePaths) {
-                        diffCmd += ' --shortFilePaths'
+                        diffCmd.add('--shortFilePaths')
                     }
                     executeCmd(diffCmd)
                 } else {
@@ -816,7 +818,7 @@ def executeCmd(cmd, dir = new File("").absoluteFile) {
 
 def getOsSpecificCmd(cmd) {
     def osSpecificCmd
-    if (System.properties['os.name'].toLowerCase().contains('windows')) {
+    if (System.properties['os.name'].toLowerCase().contains('windows') && !(cmd instanceof List)) {
         osSpecificCmd = "cmd /c $cmd"
     }
     else {
