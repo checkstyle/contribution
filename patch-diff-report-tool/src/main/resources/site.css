@@ -5,3 +5,13 @@
 .keepWidth, .keepWidth * {
     word-break: keep-all;
 }
+
+table.bodyTable tr.b span.msg-diff-del {
+    background-color: #f08070;
+    border-radius: 2px;
+}
+
+table.bodyTable tr.a span.msg-diff-add {
+    background-color: #5ec752;
+    border-radius: 2px;
+}
